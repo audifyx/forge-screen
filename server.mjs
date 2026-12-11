@@ -106,7 +106,7 @@ async function newSession(width, height, timezone = "America/New_York") {
   }
   const b = await getBrowser();
   const ctx = await b.newContext({
-    viewport: { width, height }, deviceScaleFactor: 1.5, isMobile: width < 600, hasTouch: width < 600, timezoneId: timezone, locale: "en-US",
+    viewport: { width, height }, deviceScaleFactor: 1.25, isMobile: width < 600, hasTouch: width < 600, timezoneId: timezone, locale: "en-US",
     ignoreHTTPSErrors: true,
     userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 6 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36 ForgeScreen/1.0",
   });
@@ -201,7 +201,8 @@ async function statePayload(s, withShot = true) {
   let screenshot = null, mime = "image/png";
   if (withShot) {
     let buf = await s.page.screenshot({ type: "png" }).catch(() => null);
-    if (buf && buf.length > 450000) { buf = await s.page.screenshot({ type: "jpeg", quality: 78 }).catch(() => buf); mime = "image/jpeg"; }
+    if (buf && buf.length > 220000) { buf = await s.page.screenshot({ type: "jpeg", quality: 74 }).catch(() => buf); mime = "image/jpeg"; }
+    if (buf && buf.length > 380000) { buf = await s.page.screenshot({ type: "jpeg", quality: 55 }).catch(() => buf); mime = "image/jpeg"; }
     if (buf) screenshot = buf.toString("base64");
   }
   return { session_id: s.id, url, title, viewport: { width: s.width, height: s.height },
